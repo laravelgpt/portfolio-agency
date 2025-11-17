@@ -15,19 +15,39 @@ use App\Models\About;
 use App\Models\Team;
 
 Route::get('/', function () {
-    $main = Main::first();
-    $services = Service::all();
-    $portfolios = Portfolio::all();
-    $abouts = About::all();
-    $teams = Team::all();
+    try {
+        $main = Main::first();
+        $services = Service::all();
+        $portfolios = Portfolio::all();
+        $abouts = About::all();
+        $teams = Team::all();
 
-    return view('frontend.home', compact('main', 'services', 'portfolios', 'abouts', 'teams'));
+        // Create a default main object if none exists
+        if (!$main) {
+            $main = new Main();
+            $main->title = 'Welcome to My Portfolio';
+            $main->sub_title = 'I am a Web Developer';
+            $main->bc_img = 'assets/img/hero-bg.jpg'; // Default image
+            $main->resume = 'pdf/resume.pdf'; // Default resume
+        }
+
+        return view('frontend.home', compact('main', 'services', 'portfolios', 'abouts', 'teams'));
+    } catch (\Exception $e) {
+        return 'Error: ' . $e->getMessage();
+    }
 })->name('frontend.home');
 
+Route::get('/test', function () {
+    return 'Laravel is working!';
+});
+
 // Admin Routes
-Route::get('admin/dashboard', [MainController::class, 'create'])->name('admin.dashboard');
+Route::get('admin/dashboard', [MainController::class, 'create'])->name('admin.main.dashboard');
 Route::get('admin/main', [MainController::class, 'index'])->name('admin.main');
 Route::post('admin/main', [MainController::class, 'store'])->name('admin.main.store');
+Route::get('admin/main/edit/{main}', [MainController::class, 'edit'])->name('admin.main.edit');
+Route::put('admin/main/update/{main}', [MainController::class, 'update'])->name('admin.main.update');
+Route::delete('admin/main/delete/{main}', [MainController::class, 'destroy'])->name('admin.main.destroy');
 
 // Services Routes
 Route::get('admin/services/create', [ServiceController::class, 'create'])->name('admin.services.create');
@@ -57,13 +77,14 @@ Route::delete('admin/abouts/delete/{id}', [AboutController::class, 'destroy'])->
 Route::get('admin/teams/create', [TeamController::class, 'create'])->name('admin.teams.create');
 Route::get('admin/teams/list', [TeamController::class, 'list'])->name('admin.teams.list');
 Route::get('/admin/teams/edit/{id}', [TeamController::class, 'edit'])->name('admin.teams.edit');
-Route::put('admin/teams/store', [TeamController::class, 'store'])->name('admin.teams.store');
+Route::post('admin/teams/store', [TeamController::class, 'store'])->name('admin.teams.store');
 Route::put('admin/teams/update/{id}', [TeamController::class, 'update'])->name('admin.teams.update');
 Route::delete('admin/teams/delete/{id}', [TeamController::class, 'destroy'])->name('admin.teams.destroy');
 
 // Contacts Routes
 Route::get('admin/contacts/list', [ContactController::class, 'list'])->name('admin.contacts.list');
 Route::POST('/admin/contacts/store', [ContactController::class, 'store'])->name('admin.contacts.store');
+Route::delete('admin/contacts/delete/{contact}', [ContactController::class, 'destroy'])->name('admin.contacts.destroy');
 
 Route::get('/admin/dashboard', function () {
     return view('backend.components.dashboard');

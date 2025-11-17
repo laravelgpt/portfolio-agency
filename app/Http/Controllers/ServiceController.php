@@ -11,9 +11,10 @@ class ServiceController
     public function list(Request $request)
     {
         $search = $request->input('search');
-        $services = Service::where('title', 'like', '%' . $search . '%')
-            ->orWhere('description', 'like', '%' . $search . '%')
-            ->get();
+        $services = Service::when($search, function ($query, $search) {
+            return $query->where('title', 'like', '%' . $search . '%')
+                ->orWhere('description', 'like', '%' . $search . '%');
+        })->get();
         return view('backend.components.services_list', compact('services', 'search'));
     }
 
@@ -28,6 +29,10 @@ class ServiceController
             'icon' => 'required|string|max:255',
             'title' => 'required|string|max:255',
             'description' => 'required|string',
+        ], [
+            'icon.required' => 'The icon field is required.',
+            'title.required' => 'The title field is required.',
+            'description.required' => 'The description field is required.',
         ]);
 
         $services = new Service;
@@ -49,7 +54,7 @@ class ServiceController
 
     public function update(Request $request, $id)
     {
-        $services = Service::find($id);
+        $services = Service::findOrFail($id);
         $services->icon = $request->icon;
         $services->title = $request->title;
         $services->description = $request->description;
@@ -61,7 +66,7 @@ class ServiceController
 
     public function destroy($id)
     {
-        $service = Service::find($id);
+        $service = Service::findOrFail($id);
         $service->delete();
 
         return redirect()->route('admin.services.list')->with('success', 'Service deleted successfully.');

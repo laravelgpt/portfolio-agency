@@ -46,7 +46,7 @@
                                  <td>{{ $team->sub_title }}</td>
                                  <td>
                                      @if ($team->image)
-                                         <img src="{{ asset($team->image) }}" alt="Team Image" width="50">
+                                         <img class="img-thumbnail" src="{{ asset($team->image) }}" alt="Team Image" width="50" height="50">
                                      @else
                                          N/A
                                      @endif

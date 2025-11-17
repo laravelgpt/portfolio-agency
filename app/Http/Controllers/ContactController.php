@@ -10,10 +10,11 @@ class ContactController
     public function list(Request $request)
     {
          $search = $request->input('search');
-        $contacts = Contact::where('name', 'like', '%' . $search . '%')
-            ->orWhere('email', 'like', '%' . $search . '%')
-            ->orWhere('phone', 'like', '%' . $search . '%')
-            ->get();
+        $contacts = Contact::when($search, function ($query, $search) {
+            return $query->where('name', 'like', '%' . $search . '%')
+                ->orWhere('email', 'like', '%' . $search . '%')
+                ->orWhere('phone', 'like', '%' . $search . '%');
+        })->get();
         return view('backend.components.contacts_list', compact('contacts', 'search'));
     }
 
@@ -31,6 +32,11 @@ class ContactController
             'email' => 'required|email|max:255',
             'phone' => 'required|string|max:50',
             'message' => 'nullable|string',
+        ], [
+            'name.required' => 'The name field is required.',
+            'email.required' => 'The email field is required.',
+            'email.email' => 'The email must be a valid email address.',
+            'phone.required' => 'The phone field is required.',
         ]);
 
         Contact::create([
@@ -39,7 +45,10 @@ class ContactController
             'phone' => $validated['phone'],
             'message' => $validated['message'] ?? '',
         ]);
-        return redirect()->back()->with('success', 'Message sent successfully!');
+        return redirect()
+    ->route('frontend.home', '#contact')
+    ->with('success', 'Your message has been submitted successfully!');
+
 
         
     }
@@ -74,6 +83,7 @@ class ContactController
      */
     public function destroy(Contact $contact)
     {
-        //
+        $contact->delete();
+        return redirect()->route('admin.contacts.list')->with('success', 'Contact message deleted successfully.');
     }
 }

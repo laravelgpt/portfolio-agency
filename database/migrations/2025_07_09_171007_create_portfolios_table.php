@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('sub_title');
-            $table->string('big_image');
-            $table->string('small_image');
+            $table->string('big_image')->nullable();
+            $table->string('small_image')->nullable();
             $table->longText('description');
             $table->string('client');
             $table->string('category');

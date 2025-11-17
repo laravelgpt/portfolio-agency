@@ -64,17 +64,16 @@
                              @enderror
                          </div>
                          <div class="mb-3">
-                             <label for="title">
+                             <label for="description">
                                  <h4>Description</h4>
                              </label>
-                             <input type="text" class="form-control" id="description" name="description"
-                                 value="{{ old('description') }}">
+                             <textarea class="form-control" id="description" name="description" rows="5">{{ old('description') }}</textarea>
                              @error('description')
                                  <div class="text-danger small mt-1">{{ $message }}</div>
                              @enderror
                          </div>
                          <div class="mb-3">
-                             <label for="title">
+                             <label for="client">
                                  <h4>Client</h4>
                              </label>
                              <input type="text" class="form-control" id="client" name="client"
@@ -84,7 +83,7 @@
                              @enderror
                          </div>
                          <div class="mb-3">
-                             <label for="title">
+                             <label for="category">
                                  <h4>Category</h4>
                              </label>
                              <input type="text" class="form-control" id="category" name="category"

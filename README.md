@@ -1,66 +1,178 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎨 Creative Portfolio - Laravel
+
+A modern, responsive portfolio website built with Laravel 11, featuring a sleek frontend and powerful admin dashboard for content management.
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://laravel.com/img/logomark.min.svg" width="100" alt="Laravel Logo">
 </p>
 
-## About Laravel
+## 📢 Latest Updates
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Bug Fixes**: Resolved issues with Vite development server, route inconsistencies, and validation mismatches
+- **Enhanced Testing**: Added comprehensive test suite with 10 feature tests covering all core functionality
+- **Improved Data Models**: Updated database schema to make fields nullable where appropriate
+- **Better Factories**: Created model factories for all entities to support testing and seeding
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🌟 Key Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Responsive Design**: Fully responsive layout that works on all devices
+- **Admin Dashboard**: Comprehensive admin panel for managing all content
+- **CRUD Operations**: Create, read, update, and delete portfolio items, services, team members, and more
+- **Authentication**: User authentication system with Laravel Breeze
+- **Theme Toggle**: Light/dark mode toggle for enhanced user experience
+- **Modern UI**: Clean, modern interface built with Tailwind CSS
+- **SEO Friendly**: Optimized for search engines
+- **Comprehensive Testing**: Full test coverage for all core functionality
 
-## Learning Laravel
+## 📁 Project Structure
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The portfolio is organized into the following main sections:
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **Main**: Homepage content and hero section
+- **Services**: Services offered with icons and descriptions
+- **Portfolio**: Project showcase with detailed modals
+- **About**: Company/about section with multiple content blocks
+- **Team**: Team member profiles
+- **Contact**: Contact form with message storage
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🛠️ Technology Stack
 
-## Laravel Sponsors
+- **Backend**: Laravel 11 with PHP 8.2+
+- **Frontend**: Blade templates, Tailwind CSS, Alpine.js
+- **Database**: SQLite (default) with easy configuration for MySQL/PostgreSQL
+- **Asset Management**: Vite for bundling
+- **Authentication**: Laravel Breeze for scaffolding
+- **Testing**: PHPUnit with comprehensive feature tests
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🚀 Getting Started
 
-### Premium Partners
+### Prerequisites
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+- PHP 8.2 or higher
+- Composer
+- Node.js and npm
+- SQLite (or MySQL/PostgreSQL)
 
-## Contributing
+### Installation
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/laravelgpt/portfolio-agency.git
+   cd portfolio
+   ```
 
-## Code of Conduct
+2. Install PHP dependencies:
+   ```bash
+   composer install
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. Install JavaScript dependencies:
+   ```bash
+   npm install
+   ```
 
-## Security Vulnerabilities
+4. Set up environment file:
+   ```bash
+   cp .env.example .env
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. Generate application key:
+   ```bash
+   php artisan key:generate
+   ```
 
-## License
+6. Set up database:
+   ```bash
+   touch database/database.sqlite
+   ```
+   (Or configure your database in `.env`)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+7. Run migrations:
+   ```bash
+   php artisan migrate
+   ```
+
+8. Seed the database (optional but recommended):
+   ```bash
+   php artisan db:seed
+   ```
+
+9. Compile assets:
+   ```bash
+   npm run dev
+   ```
+
+10. Start the development server:
+    ```bash
+    php artisan serve
+    ```
+
+Your portfolio will be available at `http://localhost:8000`
+
+Admin dashboard: `http://localhost:8000/admin` (after logging in)
+
+### Default Login Credentials
+
+After seeding the database, you can log in with:
+
+- Admin: `admin@portfolio.com` / `password`
+- Test User: `test@example.com` / `password`
+
+## 🎨 Frontend Features
+
+- Responsive navigation with smooth scrolling
+- Portfolio grid with modal details
+- Theme toggle (light/dark mode)
+- Animated elements with AOS (Animate On Scroll)
+- Contact form with validation
+
+## 🔧 Admin Dashboard
+
+The admin dashboard allows you to manage all aspects of your portfolio:
+
+- **Main Content**: Update hero section content
+- **Services**: Add, edit, and remove services
+- **Portfolios**: Manage project showcase
+- **About Sections**: Update about content
+- **Team Members**: Add team profiles
+- **Contact Messages**: View messages from visitors
+
+Access the dashboard by logging in and navigating to `/admin`.
+
+## 🧪 Testing
+
+Run tests with:
+
+```bash
+php artisan test
+```
+
+The test suite includes:
+- Homepage loading test
+- Main section CRUD operations
+- Services CRUD operations
+- Portfolio CRUD operations
+- About section CRUD operations
+- Team member CRUD operations
+- Contact form functionality
+- Admin dashboard access
+- User authentication
+- Validation error handling
+
+## 📦 Custom Artisan Commands
+
+- `php artisan seed:all`: Seed the entire database with sample data
+- `php artisan portfolio:seed`: Seed only portfolio data
+- `php artisan users:seed`: Seed only user data
+
+## 📄 License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📧 Support
+
+If you have any questions or issues, please open an issue on GitHub.

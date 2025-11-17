@@ -17,6 +17,8 @@
     <!-- Core theme CSS (includes Bootstrap)-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('css/styles.css') }}" rel="stylesheet" />
+    <link href="{{ asset('css/glassmorphism.css') }}" rel="stylesheet" />
+    <link href="{{ asset('css/design-fixes.css') }}" rel="stylesheet" />
 </head>
 
 <body id="page-top">
@@ -31,6 +33,7 @@
     </script>
     <!-- Core theme JS-->
     <script src="{{ asset('js/scripts.js') }}"></script>
+    <script src="{{ asset('js/theme-toggle.js') }}"></script>
     <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
 </body>
 

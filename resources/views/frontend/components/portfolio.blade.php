@@ -3,28 +3,49 @@
             <div class="container">
                 <div class="text-center">
                     <h2 class="section-heading text-uppercase">Portfolio</h2>
-                    <h3 class="section-subheading text-muted">Lorem ipsum dolor sit amet consectetur.</h3>
+                    <h3 class="section-subheading text-muted">My recent work and projects</h3>
                 </div>
                 <div class="row">
-                    @foreach ($portfolios as $portfolio)
-                        <div class="col-lg-4 col-sm-6 mb-4">
-                            <!-- Portfolio item -->
-                            <div class="portfolio-item">
-                                <a class="portfolio-link" data-bs-toggle="modal"
-                                    href="#portfolioModal{{ $portfolio->id }}">
-                                    <div class="portfolio-hover">
-                                        <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                    </div>
-                                    <img class="img-fluid" src="{{ asset($portfolio->small_image) }}" alt="..." />
-                                </a>
-                                <div class="portfolio-caption">
-                                    <div class="portfolio-caption-heading">{{ $portfolio->client }}</div>
-                                    <div class="portfolio-caption-subheading text-muted">{{ $portfolio->category }}
+                    @if ($portfolios->isNotEmpty())
+                        @foreach ($portfolios as $index => $portfolio)
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <!-- Portfolio item -->
+                                <div class="portfolio-item" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
+                                    <a class="portfolio-link" data-bs-toggle="modal"
+                                        href="#portfolioModal{{ $portfolio->id }}">
+                                        <div class="portfolio-hover">
+                                            <div class="portfolio-hover-content">
+                                                <i class="fas fa-plus fa-3x"></i>
+                                                <p class="mt-2">View Details</p>
+                                            </div>
+                                        </div>
+                                        @if ($portfolio->small_image)
+                                            <img class="img-fluid" src="{{ asset($portfolio->small_image) }}" alt="{{ $portfolio->title }}" />
+                                        @else
+                                            <div class="bg-light text-center p-5">
+                                                <i class="fas fa-image fa-3x text-muted"></i>
+                                                <p class="mt-2 text-muted">No image available</p>
+                                            </div>
+                                        @endif
+                                    </a>
+                                    <div class="portfolio-caption">
+                                        <div class="portfolio-caption-heading">{{ $portfolio->title }}</div>
+                                        <div class="portfolio-caption-subheading text-muted">{{ $portfolio->category }}</div>
                                     </div>
                                 </div>
                             </div>
+                        @endforeach
+                    @else
+                        <div class="col-12 text-center">
+                            <div class="portfolio-item">
+                                <div class="portfolio-caption">
+                                    <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+                                    <h4>No Projects Available</h4>
+                                    <p class="text-muted">Portfolio projects will be added soon.</p>
+                                </div>
+                            </div>
                         </div>
-                    @endforeach
+                    @endif
                 </div>
             </div>
         </section>
@@ -45,8 +66,15 @@
                                         <!-- Project details-->
                                         <h2 class="text-uppercase">{{ $portfolio->title }}</h2>
                                         <p class="item-intro text-muted">{{ $portfolio->sub_title }}</p>
-                                        <img class="img-fluid d-block mx-auto" src="{{ asset($portfolio->big_image) }}"
-                                            alt="..." />
+                                        @if ($portfolio->big_image)
+                                            <img class="img-fluid d-block mx-auto" src="{{ asset($portfolio->big_image) }}"
+                                                alt="{{ $portfolio->title }}" />
+                                        @else
+                                            <div class="bg-light text-center p-5">
+                                                <i class="fas fa-image fa-3x text-muted"></i>
+                                                <p class="mt-2 text-muted">No image available</p>
+                                            </div>
+                                        @endif
                                         <p>{{ $portfolio->description }}</p>
                                         <ul class="list-inline">
                                             <li>

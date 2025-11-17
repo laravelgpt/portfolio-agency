@@ -46,7 +46,7 @@
                          <div class="mb-3">
                              <h3>Image</h3>
 
-                             <img id="big_image_preview" style="display:block;"
+                             <img id="big_image_preview" style="display:block; width:100%;"
                                  src="{{ old('image') ? asset('storage/' . old('image')) : '' }}" class="img-fluid mb-2">
 
                              <input class="form-control" type="file" id="image" name="image">

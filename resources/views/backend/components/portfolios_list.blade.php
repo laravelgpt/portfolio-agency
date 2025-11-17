@@ -9,8 +9,8 @@
                  <li class="breadcrumb-item active">List of Portfolios</li>
              </ol>
              <form method="GET" action="{{ route('admin.portfolios.list') }}" class="mb-3">
-                 <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search users..."
-                     style="padding: 10px; border: 1px solid #ccc;">
+                 <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search portfolios..."
+                     style="padding: 10px; border: 1px solid #ccc;" aria-label="Search portfolios">
                  <button style="padding: 10px 20px; color: #464343ff; border: none; cursor: pointer;"
                      type="submit">Search</button>
              </form>
@@ -45,7 +45,7 @@
                                  <td>{{ $portfolio->sub_title }}</td>
                                  <td>
                                      @if ($portfolio->big_image)
-                                         <img src="{{ asset($portfolio->big_image) }}" alt="Big Image" width="100">
+                                         <img class="img-thumbnail" src="{{ asset($portfolio->big_image) }}" alt="Big Image" width="50" height="50">
                                      @else
                                          N/A
                                      @endif

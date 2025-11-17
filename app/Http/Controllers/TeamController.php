@@ -10,9 +10,10 @@ class TeamController
     public function list(Request $request)
     {
         $search = $request->input('search');
-        $teams = Team::where('title', 'like', '%' . $search . '%')
-            ->orWhere('sub_title', 'like', '%' . $search . '%')
-            ->get();
+        $teams = Team::when($search, function ($query, $search) {
+            return $query->where('title', 'like', '%' . $search . '%')
+                ->orWhere('sub_title', 'like', '%' . $search . '%');
+        })->get();
 
         return view('backend.components.teams_list', compact('teams', 'search'));
     }
@@ -37,7 +38,19 @@ class TeamController
             'twitter' => 'required|url|max:255',
             'facebook' => 'required|url|max:255',
             'linkedin' => 'required|url|max:255',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ], [
+            'title.required' => 'The title field is required.',
+            'sub_title.required' => 'The sub title field is required.',
+            'twitter.required' => 'The Twitter URL is required.',
+            'twitter.url' => 'The Twitter URL must be a valid URL.',
+            'facebook.required' => 'The Facebook URL is required.',
+            'facebook.url' => 'The Facebook URL must be a valid URL.',
+            'linkedin.required' => 'The LinkedIn URL is required.',
+            'linkedin.url' => 'The LinkedIn URL must be a valid URL.',
+            'image.required' => 'The image field is required.',
+            'image.image' => 'The file must be an image.',
+            'image.max' => 'The image must not be greater than 2MB.',
         ]);
 
         // Create new Team
@@ -50,9 +63,15 @@ class TeamController
 
         // Image Upload
         if ($request->hasFile('image')) {
+            // Ensure img directory exists
+            $imgDir = public_path('img');
+            if (!file_exists($imgDir)) {
+                mkdir($imgDir, 0755, true);
+            }
+            
             $img_file = $request->file('image');
             $img_name = time() . '_team.' . $img_file->getClientOriginalExtension();
-            $img_file->move(public_path('img'), $img_name);
+            $img_file->move($imgDir, $img_name);
             $team->image = 'img/' . $img_name;
         }
 
@@ -87,14 +106,20 @@ class TeamController
 
         // Image Update
         if ($request->hasFile('image')) {
-            // পুরোনো image delete
+            // Delete old image
             if ($teams->image && file_exists(public_path($teams->image))) {
                 unlink(public_path($teams->image));
             }
-
+            
+            // Ensure img directory exists
+            $imgDir = public_path('img');
+            if (!file_exists($imgDir)) {
+                mkdir($imgDir, 0755, true);
+            }
+            
             $img_file = $request->file('image');
             $img_name = time() . '_team.' . $img_file->getClientOriginalExtension();
-            $img_file->move(public_path('img'), $img_name);
+            $img_file->move($imgDir, $img_name);
             $teams->image = 'img/' . $img_name;
         }
 

@@ -45,7 +45,7 @@
                                  <td>{{ $about->sub_title }}</td>
                                  <td>
                                      @if ($about->image)
-                                         <img src="{{ asset($about->image) }}" alt="About Image" width="80">
+                                         <img class="img-thumbnail" src="{{ asset($about->image) }}" alt="About Image" width="50" height="50">
                                      @else
                                          N/A
                                      @endif
